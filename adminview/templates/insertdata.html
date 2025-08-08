@@ -1,0 +1,65 @@
+<h2>Registro manual</h2>
+
+<!-- Buscador -->
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="query" placeholder="Buscar por cualquier campo..." required>
+    <button type="submit" name="buscar">Buscar</button>
+</form>
+
+<!-- Formulario de inserción -->
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" name="guardar">Guardar</button>
+</form>
+
+<p>{{ mensaje }}</p>
+
+<!-- Tabla de resultados -->
+{% if resultados %}
+    <h3>Resultados:</h3>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Hostname</th>
+                <th>Dominio</th>
+                <th>User</th>
+                <th>OS</th>
+                <th>Computer Type</th>
+                <th>Fabricante</th>
+                <th>Modelo</th>
+                <th>Serie</th>
+                <th>Versión OS</th>
+                <th>IP</th>
+                
+                <th>Ticket</th>
+                <th>Link Ticket</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in resultados %}
+            <tr>
+                <td>{{ item.hostname }}</td>
+                <td>{{ item.domainname }}</td>
+                <td>{{ item.user }}</td>
+                <td>{{ item.os }}</td>
+                <td>{{ item.computertype }}</td>
+                <td>{{ item.manufacter }}</td>
+                <td>{{ item.devicemodel }}</td>
+                <td>{{ item.serialnumber }}</td>
+                <td>{{ item.osversion }}</td>
+                <td>{{ item.ipaddress }}</td>
+              
+                <td>{{ item.ticket }}</td>
+                <td><a href="{{ item.linkTicket }}" target="_blank">Ver</a></td>
+                <td>
+                     <a href="{% url 'editar_equipo' item.id %}">Editar</a>
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}

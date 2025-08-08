@@ -1,0 +1,41 @@
+
+
+<table class="styled-table">
+    <thead>
+      <tr>
+        <th>Hostname</th>
+        <th>Domain</th>
+        <th>Username</th>        
+        <th>OS</th>
+        <th>OS version</th>
+        <th>Computer type</th>
+        <th>Manufacter</th>
+        <th>Device model</th>
+        <th>Serial number</th>
+        <th>Product ID</th>
+        <th>IP Address</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+    {% for a in datos %}
+      <tr>
+        <td>
+            <a href="{% url 'endpoints_reports' a.id %}"> {{a.hostname}} </a>
+        </td>
+        <td>{{a.domainname}}</td>
+        <td>{{a.user}}</td>
+        <td>{{a.os}}</td>
+        <td>{{a.osversion}}</td>
+        <td>{{a.computertype}}</td>
+        <td>{{a.manufacter}}</td>
+        <td>{{a.devicemodel}}</td>
+        <td>{{a.serialnumber}}</td>
+        <td>{{a.productid}}</td>
+        <td>{{a.ipaddress}}</td>
+        
+      </tr>
+      {% endfor %}  
+    </tbody>
+  </table>
+  

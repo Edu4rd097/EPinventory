@@ -1,0 +1,95 @@
+<h2>Editar equipo</h2>
+<form method="post" enctype="multipart/form-data" id="firma-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Actualizar</button>
+
+
+
+    <fieldset>
+        <legend>Firma del usuario</legend>
+
+        <canvas id="signature-pad" class="canvas-firma"></canvas><br>
+
+        <button type="button" onclick="clearCanvas()">Borrar firma</button>
+        
+        
+        <input type="hidden" name="firma_base64" id="firma-base64">
+    </fieldset>
+
+    <br>
+    <button type="button" onclick="guardarFirma()">Guardar todo</button>
+</form>
+<p>{{ mensaje }}</p>
+
+ 
+
+
+<a href="{% url 'registro_manual' %}">Volver</a>
+
+
+<script>
+   const canvas = document.getElementById('signature-pad');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+
+    function getPosition(e) {
+        if (e.touches && e.touches.length > 0) {
+            return {
+                x: e.touches[0].clientX - canvas.getBoundingClientRect().left,
+                y: e.touches[0].clientY - canvas.getBoundingClientRect().top
+            };
+        } else {
+            return {
+                x: e.clientX - canvas.getBoundingClientRect().left,
+                y: e.clientY - canvas.getBoundingClientRect().top
+            };
+        }
+    }
+
+    function startDrawing(e) {
+        e.preventDefault();
+        drawing = true;
+        const pos = getPosition(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+    }
+
+    function draw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const pos = getPosition(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+    }
+
+    function stopDrawing(e) {
+        e.preventDefault();
+        drawing = false;
+        document.getElementById('firma-base64').value = canvas.toDataURL();
+    }
+
+    function clearCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        document.getElementById('firma-base64').value = '';
+    }
+
+    // Eventos para mouse
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('mouseout', stopDrawing);
+
+    // Eventos para touch
+    canvas.addEventListener('touchstart', startDrawing);
+    canvas.addEventListener('touchmove', draw);
+    canvas.addEventListener('touchend', stopDrawing);
+
+    function guardarFirma() {
+        const dataURL = canvas.toDataURL(); // firma como imagen base64
+        document.getElementById('firma-base64').value = dataURL;
+        document.getElementById('firma-form').submit(); // enviar el formulario
+    }
+
+  
+</script>

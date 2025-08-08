@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reporte de Equipo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f7f7f7;
+    }
+
+    h1, h2 {
+      color: #2c3e50;
+    }
+
+    .section {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    .images img {
+      max-width: 48%;
+      margin-right: 2%;
+      border: 1px solid #ccc;
+      padding: 5px;
+      border-radius: 4px;
+    }
+
+    a {
+      color: #2980b9;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Reporte de Equipo</h1>
+
+  <!-- Sección: Datos Técnicos -->
+  <div class="section">
+    <h2>Datos Técnicos</h2>
+    <table>
+      <tr><th>HOSTNAME</th><td>{{report.hostname}}</td></tr>
+      <tr><th>Nombre de Usuario</th><td>{{report.user}}</td></tr>
+      <tr><th>Sistema Operativo</th><td>{{report.os}}</td></tr>
+      <tr><th>Versión</th><td>{{report.osversion}}</td></tr>
+      <tr><th>Tipo de Equipo</th><td>{{report.computertype}}</td></tr>
+      <tr><th>Marca</th><td>{{report.manufacter}}</td></tr>
+      <tr><th>Modelo</th><td>{{report.devicemodel}}</td></tr>
+      <tr><th>Número de Serie</th><td>{{report.serialnumber}}</td></tr>
+    </table>
+  </div>
+
+  <!-- Sección: Datos Administrativos -->
+  <div class="section">
+    <h2>Datos Administrativos</h2>
+    <table>
+      <tr><th>Ticket</th><td>{{report.ticket}}</td></tr>
+      <tr><th>Link del Ticket</th><td><a href="[LINK DEL TICKET]" target="_blank">{{report.linkticket}}</a></td></tr>
+      <tr><th>Carta Responsiva</th><td><a href="[LINK CARTA RESPONSIVA]" target="_blank">Ver Carta</a></td></tr>
+      <hr>
+      >
+      {% for h in historial %}
+      <tr><th>Nombre de Usuario</th><td>{{h.user}}</td></tr>
+      <tr><th>Ticket</th><td>{{h.ticket}}</td></tr>
+      <tr><th>Link del ticket</th><td>{{h.linkticket}}</td></tr>
+      <tr><th>Responsiva</th><td>{{h.responsiva}}</td></tr>
+      {% empty %}
+        <tr><td colspan="11">No hay registros históricos</td></tr>
+       {% endfor %}
+    </table>
+  </div>
+
+  <!-- Sección: Imágenes -->
+  <div class="section">
+    <h2>Imágenes</h2>
+    <div class="images">
+      <img src="[RUTA/IMAGEN1.jpg]" alt="Imagen 1">
+      <img src="[RUTA/IMAGEN2.jpg]" alt="Imagen 2">
+    </div>
+  </div>
+
+</body>
+</html>
+
+
